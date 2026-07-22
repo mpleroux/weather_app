@@ -115,3 +115,8 @@ The design of this app was influenced by Uizard's [Weather web app design templa
 - Cities page to maintain a list of saved locations?
 - Chart visualization of 7 day forecast ala Weather Underground?
 - Possible design overhaul to separate daily forecast from 7-day outlook
+
+## Screenshot
+
+<img src="./public/screenshots/city_page.png" width="400" alt="City page">
+<img src="./public/screenshots/radar_page.png" width="400" alt="Radar page">
