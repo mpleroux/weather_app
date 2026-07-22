@@ -12,6 +12,7 @@ A weather dashboard showing current conditions, today's forecast, and a 7-day fo
 - Location display name resolved from coordinates (city, region, country)
 - Supports both light and dark mode
 - Settings page to select preferred units and persist them to localStorage
+- Radar page for current location
 
 ## Tech Stack
 
@@ -105,7 +106,7 @@ graph TD
 The design of this app was influenced by Uizard's [Weather web app design template (dark)](https://uizard.io/templates/web-app-templates/weather-web-app-dark/)
 
 - I recreated all UI elements and assets from scratch as a web app
-- I omitted some features and adding others (light mode, radar) to suit my own preferences
+- I omitted some features and added others (light mode, radar) to suit my own preferences
 - This is a small demo for a personal web development portfolio and it will never be sold. The goal is to demonstrate my familiarity with Vue.js, Nuxt, Nuxt UI, TypeScript, and public APIs.
 
 ## Future enhancements
