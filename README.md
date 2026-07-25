@@ -1,6 +1,8 @@
-# README
+# Weather App
 
 A weather dashboard showing current conditions, today's forecast, and a 7-day forecast.
+
+Live demo: [mpleroux-weather-app.netlify.app](https://mpleroux-weather-app.netlify.app/)
 
 ## Features
 
