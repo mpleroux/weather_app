@@ -24,7 +24,8 @@ logs
 !.env.example
 
 # Claude
-CLAUDE.md
+.claude/settings.local.json
+.claude/worktrees/
 
 # Design
 design
