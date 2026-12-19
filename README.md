@@ -26,13 +26,20 @@ Live demo: [mpleroux-weather-app.netlify.app](https://mpleroux-weather-app.netli
 - Open-Meteo (weather data and geocoding)
 - Meteocons (two different weather icon sets for light and dark mode)
 - Nominatim / OpenStreetMap (reverse geocoding)
+- RainViewer + Leaflet (radar map)
+- CARTO basemaps (dark mode map tiles, free API key required)
 
 ## Run Locally
 
+The dark-mode radar map uses [CARTO basemaps](https://carto.com/basemaps/apikey), which require a free API key.
+
 ```sh
 npm install
-npm run dev # http://localhost:3000
+cp .env.example .env   # then add your CARTO key
+npm run dev            # http://localhost:3000
 ```
+
+Restart `npm run dev` after changing `.env`. Nuxt only reads it at startup.
 
 ## Architecture
 
@@ -76,6 +83,8 @@ graph TD
     subgraph APIs["External APIs"]
         OpenMeteo["Open-Meteo<br/>(Weather + Geocoding)"]
         Nominatim["Nominatim<br/>(Reverse geocoding)"]
+        RainViewer["RainViewer<br/>(Radar tiles)"]
+        Carto["CARTO / OpenStreetMap<br/>(Base map tiles)"]
     end
 
     AppVue --> DefaultLayout
@@ -83,6 +92,7 @@ graph TD
     DefaultLayout --> DarkModeToggle
 
     RadarPage --> UseLastLocation
+    RadarPage --> RainViewer & Carto
 
     IndexPage --> UseCitySearch & Nominatim
 

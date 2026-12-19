@@ -14,6 +14,7 @@ inspired by weather apps like Weather Underground.
 | Geocoding | Open-Meteo Geocoding API (no API key required) |
 | Reverse geocoding | Nominatim / OpenStreetMap (no API key required) |
 | Radar maps | RainViewer API + Leaflet.js (no API key required) |
+| Base maps | CARTO Dark Matter (dark, API key required) / OpenStreetMap (light) |
 | State | Nuxt `useState` + `localStorage` |
 | Routing | Nuxt file-based routing |
 
@@ -26,6 +27,8 @@ inspired by weather apps like Weather Underground.
 | `npm run preview` | Preview production build locally |
 | `npm run lint` | Run ESLint |
 | `npm run lint:fix` | Run ESLint with auto-fix |
+
+After editing `.env`, restart `npm run dev`. Nuxt only reads it at startup.
 
 ## Project Structure
 
@@ -70,6 +73,7 @@ public/
   meteocons/
     fill/                       # Full-color Meteocons SVGs (used in dark mode)
     monochrome/                 # Monochrome Meteocons SVGs (used in light mode via CSS mask)
+.env.example                    # Required env vars (copy to .env)
 nuxt.config.ts
 ```
 
@@ -106,6 +110,16 @@ nuxt.config.ts
 - Tile URL format: `{host}{path}/256/{z}/{x}/{y}/2/1_1.png`
 - No API key required
 - Free tier supports up to zoom level 7
+
+### Base Maps (CARTO / OpenStreetMap)
+
+- Dark mode: `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=...`
+- Light mode: `https://tile.openstreetmap.org/{z}/{x}/{y}.png` (no key)
+- CARTO key comes from `NUXT_PUBLIC_CARTO_KEY` → `runtimeConfig.public.cartoKey`
+- Never hardcode the key. The default in `nuxt.config.ts` stays `""`
+- Two keys: a localhost key in `.env`, and a production key restricted to the Netlify domain, set in Netlify's environment variables
+- Requests without a key return "API key required" tiles; wrong-domain keys return 403
+- Attribution "© OpenStreetMap contributors © CARTO" is required on the map
 
 ### Icons (Meteocons)
 
