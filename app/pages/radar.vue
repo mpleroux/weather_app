@@ -18,11 +18,13 @@ const mapContainer = useTemplateRef<HTMLDivElement>("mapContainer");
 
 const colorMode = useColorMode();
 
-// Return the CartoDB Dark Matter URL for dark mode, OpenStreetMap URL for light mode
+const config = useRuntimeConfig();
+
+// Return the CARTO Dark Matter URL (keyed) for dark mode, OpenStreetMap URL for light mode
 const getTileUrl = (isDark: boolean): string =>
   isDark
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    ? `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${config.public.cartoKey}`
+    : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
 // Leaflet requires browser APIs, so all map setup runs client-side only
 onMounted(async () => {
