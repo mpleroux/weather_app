@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // Overridden at runtime by NUXT_PUBLIC_CARTO_KEY
-      cartoKey: "cb1_5sj3_1_97e994cf95ec5af2e12a519a",
+      cartoKey: "",
     },
   },
   vite: {
